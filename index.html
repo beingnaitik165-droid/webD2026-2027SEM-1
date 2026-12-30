@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroVerse | Explore the Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background elements -->
+    <div class="space-background"></div>
+
+    <div class="asteroid-field">
+        <img src="asteroid.png" class="asteroid a1" alt="">
+        <img src="asteroid.png" class="asteroid a2" alt="">
+        <img src="asteroid.png" class="asteroid a3" alt="">
+        <img src="asteroid.png" class="asteroid a4" alt="">
+        <img src="asteroid.png" class="asteroid a5" alt="">
+        <img src="asteroid.png" class="asteroid a6" alt="">
+        <img src="asteroid.png" class="asteroid a7" alt="">
+        <img src="asteroid.png" class="asteroid a8" alt="">
+    </div>
+
+    <div class="shooting-field">
+        <img src="shooting-star.png" class="shooting s1" alt="">
+        <img src="shooting-star.png" class="shooting s2" alt="">
+        <img src="shooting-star.png" class="shooting s3" alt="">
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#home" class="logo">✦ ASTROVERSE</a>
+
+        <nav>
+            <a href="#home">HOME</a>
+            <a href="#explore">EXPLORE</a>
+            <a href="#about">ABOUT</a>
+        </nav>
+    </header>
+
+    <!-- Radio controls -->
+    <input type="radio" name="planet" id="p1" checked>
+    <input type="radio" name="planet" id="p2">
+    <input type="radio" name="planet" id="p3">
+    <input type="radio" name="planet" id="p4">
+    <input type="radio" name="planet" id="p5">
+    <input type="radio" name="planet" id="p6">
+    <input type="radio" name="planet" id="p7">
+    <input type="radio" name="planet" id="p8">
+    <input type="radio" name="planet" id="p9">
+    <input type="radio" name="planet" id="p10">
+    <input type="radio" name="planet" id="p11">
+    <input type="radio" name="planet" id="p12">
+
+    <!-- Explore section -->
+    <main id="explore" class="explore">
+
+        <!-- Sun -->
+        <section class="slide sun-slide">
+            <div class="visual">
+                <div class="sun-glow"></div>
+                <img src="sun.jpg" class="space-object sun-object" alt="The Sun">
+            </div>
+
+            <div class="information">
+                <span class="eyebrow">THE HEART OF OUR SOLAR SYSTEM</span>
+                <h1>Sun.</h1>
+                <p>
+                    The Sun is the star at the centre of our solar system.
+                    Its gravity keeps the planets in orbit and its energy
+                    supports life on Earth.
+                </p>
+                <span class="fact-label">SURFACE TEMPERATURE</span>
+                <strong>ABOUT 5,500°C</strong>
+            </div>
+        </section>
+
+        <!-- Mercury -->
+        <section class="slide">
+            <div class="visual">
+                <img src="mercury.jpg" class="space-object planet-object" alt="Mercury">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE SMALLEST PLANET</span>
+                <h1>Mercury.</h1>
+                <p>
+                    Mercury is the smallest planet in our solar system
+                    and the closest planet to the Sun. Its surface is
+                    covered with craters.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>57.9 MILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Venus -->
+        <section class="slide">
+            <div class="visual">
+                <img src="venus.jpg" class="space-object planet-object" alt="Venus">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE HOTTEST PLANET</span>
+                <h1>Venus.</h1>
+                <p>
+                    Venus has a thick atmosphere that traps heat.
+                    This makes it the hottest planet in our solar system.
+                </p>
+                <span class="fact-label">AVERAGE TEMPERATURE</span>
+                <strong>ABOUT 465°C</strong>
+            </div>
+        </section>
+
+        <!-- Earth -->
+        <section class="slide">
+            <div class="visual">
+                <img src="earth.jpg" class="space-object planet-object" alt="Earth">
+            </div>
+            <div class="information">
+                <span class="eyebrow">OUR HOME PLANET</span>
+                <h1>Earth.</h1>
+                <p>
+                    Earth is the only known planet to support life.
+                    Its oceans, atmosphere and suitable temperature
+                    make it a unique world.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>149.6 MILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Moon -->
+        <section class="slide moon-slide">
+            <div class="visual">
+                <div class="moon-glow"></div>
+                <img src="moon.jpg" class="space-object moon-object" alt="The Moon">
+            </div>
+            <div class="information">
+                <span class="eyebrow">EARTH'S NATURAL SATELLITE</span>
+                <h1>Moon.</h1>
+                <p>
+                    The Moon is Earth's only natural satellite.
+                    Its cratered surface records billions of years
+                    of impacts from space.
+                </p>
+                <span class="fact-label">DISTANCE FROM EARTH</span>
+                <strong>384,400 KM</strong>
+            </div>
+        </section>
+
+        <!-- Mars -->
+        <section class="slide">
+            <div class="visual">
+                <img src="mars.jpg" class="space-object planet-object" alt="Mars">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE RED PLANET</span>
+                <h1>Mars.</h1>
+                <p>
+                    Mars is known for its reddish appearance.
+                    Scientists study it to learn whether life
+                    may have existed there in the past.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>227.9 MILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Jupiter -->
+        <section class="slide">
+            <div class="visual">
+                <img src="jupiter.jpg" class="space-object planet-object" alt="Jupiter">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE GIANT PLANET</span>
+                <h1>Jupiter.</h1>
+                <p>
+                    Jupiter is the largest planet in our solar system.
+                    It is a gas giant famous for its enormous storms,
+                    including the Great Red Spot.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>778.5 MILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Saturn -->
+        <section class="slide">
+            <div class="visual saturn-visual">
+                <img src="saturnring.png" class="saturn-ring" alt="">
+                <img src="saturn.jpg" class="space-object planet-object saturn-object" alt="Saturn">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE RINGED PLANET</span>
+                <h1>Saturn.</h1>
+                <p>
+                    Saturn is a gas giant best known for its spectacular
+                    rings, which are made mostly of ice and rocky particles.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>1.43 BILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Uranus -->
+        <section class="slide">
+            <div class="visual">
+                <img src="uranus.jpg" class="space-object planet-object" alt="Uranus">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE ICE GIANT</span>
+                <h1>Uranus.</h1>
+                <p>
+                    Uranus is an ice giant with a blue-green appearance.
+                    It rotates on its side, making its seasons unusual.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>2.87 BILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Neptune -->
+        <section class="slide">
+            <div class="visual">
+                <img src="neptune.jpg" class="space-object planet-object" alt="Neptune">
+            </div>
+            <div class="information">
+                <span class="eyebrow">THE DISTANT BLUE WORLD</span>
+                <h1>Neptune.</h1>
+                <p>
+                    Neptune is the farthest recognised planet from the Sun.
+                    It is known for its deep blue colour and powerful winds.
+                </p>
+                <span class="fact-label">DISTANCE FROM SUN</span>
+                <strong>4.5 BILLION KM</strong>
+            </div>
+        </section>
+
+        <!-- Asteroids -->
+        <section class="slide">
+            <div class="visual">
+                <img src="asteroid.png" class="space-object asteroid-object" alt="Asteroid">
+            </div>
+            <div class="information">
+                <span class="eyebrow">ROCKY OBJECTS IN SPACE</span>
+                <h1>Asteroids.</h1>
+                <p>
+                    Asteroids are rocky objects that orbit the Sun.
+                    Most of the known asteroids in our solar system
+                    are found in the main asteroid belt between
+                    Mars and Jupiter.
+                </p>
+                <span class="fact-label">MAIN ASTEROID BELT</span>
+                <strong>BETWEEN MARS AND JUPITER</strong>
+            </div>
+        </section>
+
+        <!-- Shooting Stars -->
+        <section class="slide">
+            <div class="visual">
+                <img src="shooting-star.png" class="space-object meteor-object" alt="Shooting star">
+            </div>
+            <div class="information">
+                <span class="eyebrow">LIGHTS ACROSS THE NIGHT SKY</span>
+                <h1>Meteors.</h1>
+                <p>
+                    A shooting star is the bright streak of light
+                    produced when a small piece of space debris
+                    enters Earth's atmosphere and heats up.
+                </p>
+                <span class="fact-label">SCIENTIFIC NAME</span>
+                <strong>METEOR</strong>
+            </div>
+        </section>
+
+        <!-- Slide navigation -->
+        <div class="slide-navigation">
+            <label for="p1">01</label>
+            <label for="p2">02</label>
+            <label for="p3">03</label>
+            <label for="p4">04</label>
+            <label for="p5">05</label>
+            <label for="p6">06</label>
+            <label for="p7">07</label>
+            <label for="p8">08</label>
+            <label for="p9">09</label>
+            <label for="p10">10</label>
+            <label for="p11">11</label>
+            <label for="p12">12</label>
+        </div>
+
+        <div class="navigation-caption">
+            <span></span>
+            <p>EXPLORE THE SOLAR SYSTEM</p>
+        </div>
+
+    </main>
+
+    <!-- About -->
+    <section id="about" class="about">
+        <span class="eyebrow">ABOUT THE PROJECT</span>
+        <h2>Explore Beyond The Stars.</h2>
+        <p>
+            AstroVerse is an interactive journey through our solar system.
+            Discover planets, natural satellites and fascinating objects
+            found throughout space.
+        </p>
+
+        <div class="about-stats">
+            <div>
+                <h3>8</h3>
+                <p>PLANETS</p>
+            </div>
+            <div>
+                <h3>1</h3>
+                <p>STAR</p>
+            </div>
+            <div>
+                <h3>∞</h3>
+                <p>DISCOVERIES</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 ASTROVERSE | EXPLORE THE UNIVERSE</p>
+    </footer>
+
+</body>
+</html>

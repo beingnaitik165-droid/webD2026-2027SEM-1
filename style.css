@@ -1,0 +1,691 @@
+
+/* ------------------------------
+   GLOBAL SETTINGS
+------------------------------ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #030711;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --cyan: #48d7f5;
+    --muted: #8798ad;
+    --background: #030711;
+}
+
+.space-background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 45%, #0a1426 0%, #030711 65%);
+    z-index: -3;
+}
+
+/* ------------------------------
+   HEADER
+------------------------------ */
+
+.header {
+    width: 100%;
+    padding: 32px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    color: #dff8ff;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.header nav {
+    display: flex;
+    gap: 38px;
+}
+
+.header nav a {
+    color: #aab5c5;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.header nav a:hover {
+    color: var(--cyan);
+}
+
+/* Hide radio buttons */
+
+input[type="radio"] {
+    display: none;
+}
+
+/* ------------------------------
+   MAIN EXPLORE AREA
+------------------------------ */
+
+.explore {
+    position: relative;
+    min-height: 800px;
+    height: calc(100vh - 110px);
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ------------------------------
+   SLIDES
+------------------------------ */
+
+.slide {
+    position: absolute;
+    inset: 0;
+    padding: 40px 10% 115px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease,
+                visibility 0.6s;
+}
+
+.visual {
+    position: relative;
+    width: min(35vw, 450px);
+    flex: 0 0 min(35vw, 450px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ------------------------------
+   PERFECT CIRCLE IMAGE SETTINGS
+
+   This is the important fix for
+   the Sun and Moon.
+------------------------------ */
+
+.space-object {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    overflow: hidden;
+    clip-path: circle(50% at 50% 50%);
+    z-index: 2;
+}
+
+/* Sun */
+
+.sun-object {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    clip-path: circle(50% at 50% 50%);
+    box-shadow:
+        0 0 25px 10px rgba(255, 135, 20, 0.55),
+        0 0 65px 25px rgba(255, 105, 0, 0.35),
+        0 0 110px 40px rgba(255, 70, 0, 0.15);
+    animation: float 6s ease-in-out infinite;
+}
+
+.sun-glow {
+    position: absolute;
+    width: 110%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(255, 117, 0, 0.12);
+    filter: blur(35px);
+    z-index: 1;
+}
+
+/* Moon */
+
+.moon-object {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    clip-path: circle(50% at 50% 50%);
+    box-shadow:
+        0 0 20px 8px rgba(145, 170, 220, 0.20),
+        0 0 55px 18px rgba(100, 130, 190, 0.12);
+    animation: float 6s ease-in-out infinite;
+}
+
+.moon-glow {
+    position: absolute;
+    width: 110%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: rgba(125, 155, 210, 0.12);
+    filter: blur(35px);
+    z-index: 1;
+}
+
+/* Ordinary planets */
+
+.planet-object {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    clip-path: circle(50% at 50% 50%);
+    box-shadow: 0 0 35px rgba(110, 150, 220, 0.12);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Saturn */
+
+.saturn-visual {
+    position: relative;
+}
+
+.saturn-ring {
+    position: absolute;
+    width: 145%;
+    height: auto;
+    z-index: 1;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.saturn-object {
+    z-index: 2;
+}
+
+/* Asteroid */
+
+.asteroid-object {
+    width: 80%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    clip-path: none;
+    border-radius: 0;
+    filter: drop-shadow(0 0 30px rgba(150, 160, 180, 0.25));
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Meteor */
+
+.meteor-object {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    clip-path: none;
+    border-radius: 0;
+    filter: drop-shadow(0 0 25px rgba(90, 170, 255, 0.25));
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ------------------------------
+   TEXT INFORMATION
+------------------------------ */
+
+.information {
+    width: min(40%, 500px);
+    position: relative;
+    z-index: 5;
+}
+
+.eyebrow {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 28px;
+}
+
+.information h1 {
+    font-size: clamp(65px, 7vw, 105px);
+    line-height: 1;
+    margin-bottom: 34px;
+    font-weight: 800;
+    letter-spacing: -3px;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+}
+
+.information p {
+    color: #c0c9d6;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 470px;
+    margin-bottom: 25px;
+}
+
+.fact-label {
+    display: block;
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.information strong {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* ------------------------------
+   SLIDE SELECTION
+------------------------------ */
+
+#p1:checked ~ .explore .slide:nth-of-type(1),
+#p2:checked ~ .explore .slide:nth-of-type(2),
+#p3:checked ~ .explore .slide:nth-of-type(3),
+#p4:checked ~ .explore .slide:nth-of-type(4),
+#p5:checked ~ .explore .slide:nth-of-type(5),
+#p6:checked ~ .explore .slide:nth-of-type(6),
+#p7:checked ~ .explore .slide:nth-of-type(7),
+#p8:checked ~ .explore .slide:nth-of-type(8),
+#p9:checked ~ .explore .slide:nth-of-type(9),
+#p10:checked ~ .explore .slide:nth-of-type(10),
+#p11:checked ~ .explore .slide:nth-of-type(11),
+#p12:checked ~ .explore .slide:nth-of-type(12) {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ------------------------------
+   NUMBER NAVIGATION
+------------------------------ */
+
+.slide-navigation {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    z-index: 10;
+}
+
+.slide-navigation label {
+    color: #63738a;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+}
+
+.slide-navigation label:hover {
+    color: white;
+}
+
+.slide-navigation label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 2px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transition: 0.3s;
+}
+
+#p1:checked ~ .explore .slide-navigation label:nth-child(1),
+#p2:checked ~ .explore .slide-navigation label:nth-child(2),
+#p3:checked ~ .explore .slide-navigation label:nth-child(3),
+#p4:checked ~ .explore .slide-navigation label:nth-child(4),
+#p5:checked ~ .explore .slide-navigation label:nth-child(5),
+#p6:checked ~ .explore .slide-navigation label:nth-child(6),
+#p7:checked ~ .explore .slide-navigation label:nth-child(7),
+#p8:checked ~ .explore .slide-navigation label:nth-child(8),
+#p9:checked ~ .explore .slide-navigation label:nth-child(9),
+#p10:checked ~ .explore .slide-navigation label:nth-child(10),
+#p11:checked ~ .explore .slide-navigation label:nth-child(11),
+#p12:checked ~ .explore .slide-navigation label:nth-child(12) {
+    color: white;
+}
+
+#p1:checked ~ .explore .slide-navigation label:nth-child(1)::after,
+#p2:checked ~ .explore .slide-navigation label:nth-child(2)::after,
+#p3:checked ~ .explore .slide-navigation label:nth-child(3)::after,
+#p4:checked ~ .explore .slide-navigation label:nth-child(4)::after,
+#p5:checked ~ .explore .slide-navigation label:nth-child(5)::after,
+#p6:checked ~ .explore .slide-navigation label:nth-child(6)::after,
+#p7:checked ~ .explore .slide-navigation label:nth-child(7)::after,
+#p8:checked ~ .explore .slide-navigation label:nth-child(8)::after,
+#p9:checked ~ .explore .slide-navigation label:nth-child(9)::after,
+#p10:checked ~ .explore .slide-navigation label:nth-child(10)::after,
+#p11:checked ~ .explore .slide-navigation label:nth-child(11)::after,
+#p12:checked ~ .explore .slide-navigation label:nth-child(12)::after {
+    transform: scaleX(1);
+}
+
+.navigation-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 230px;
+    text-align: center;
+    z-index: 10;
+}
+
+.navigation-caption span {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: #263448;
+    margin-bottom: 18px;
+}
+
+.navigation-caption p {
+    color: #77879b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* ------------------------------
+   BACKGROUND ASTEROIDS
+------------------------------ */
+
+.asteroid-field,
+.shooting-field {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.asteroid {
+    position: absolute;
+    width: 28px;
+    opacity: 0.45;
+    animation: asteroidMove 18s linear infinite;
+}
+
+.a1 { top: 22%; left: 12%; animation-delay: -2s; }
+.a2 { top: 32%; left: 80%; animation-delay: -5s; }
+.a3 { top: 70%; left: 18%; animation-delay: -8s; }
+.a4 { top: 60%; left: 90%; animation-delay: -3s; }
+.a5 { top: 12%; left: 60%; animation-delay: -11s; }
+.a6 { top: 85%; left: 75%; animation-delay: -6s; }
+.a7 { top: 52%; left: 6%; animation-delay: -9s; }
+.a8 { top: 18%; left: 92%; animation-delay: -14s; }
+
+@keyframes asteroidMove {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+
+/* Shooting stars */
+
+.shooting {
+    position: absolute;
+    width: 100px;
+    height: auto;
+    opacity: 0;
+    animation: meteorFly 8s linear infinite;
+}
+
+.s1 {
+    top: 15%;
+    right: 10%;
+    animation-delay: 1s;
+}
+
+.s2 {
+    top: 55%;
+    right: 20%;
+    animation-delay: 4s;
+}
+
+.s3 {
+    top: 75%;
+    right: 50%;
+    animation-delay: 6s;
+}
+
+@keyframes meteorFly {
+    0% {
+        transform: translate(0, 0) rotate(-25deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    35% {
+        transform: translate(-350px, 250px) rotate(-25deg);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ------------------------------
+   FLOATING ANIMATION
+------------------------------ */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ------------------------------
+   ABOUT SECTION
+------------------------------ */
+
+.about {
+    padding: 110px 10%;
+    text-align: center;
+    background: #050b18;
+    position: relative;
+    z-index: 2;
+}
+
+.about h2 {
+    font-size: clamp(35px, 5vw, 60px);
+    margin: 20px 0;
+}
+
+.about > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #aab8ca;
+    line-height: 2;
+}
+
+.about-stats {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 55px;
+}
+
+.about-stats h3 {
+    font-size: 38px;
+    color: var(--cyan);
+}
+
+.about-stats p {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+}
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #02050c;
+    color: #65758b;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ------------------------------
+   RESPONSIVE DESIGN
+------------------------------ */
+
+@media (max-width: 900px) {
+    .slide {
+        gap: 5%;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .visual {
+        width: 38vw;
+        flex-basis: 38vw;
+    }
+
+    .information {
+        width: 48%;
+    }
+
+    .information h1 {
+        font-size: 65px;
+    }
+
+    .information p {
+        font-size: 13px;
+    }
+
+    .slide-navigation {
+        gap: 13px;
+    }
+}
+
+@media (max-width: 650px) {
+    .header {
+        padding: 25px 6%;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .header nav {
+        gap: 22px;
+    }
+
+    .explore {
+        height: auto;
+        min-height: 900px;
+    }
+
+    .slide {
+        flex-direction: column;
+        justify-content: center;
+        gap: 35px;
+        padding: 40px 8% 150px;
+    }
+
+    .visual {
+        width: min(68vw, 330px);
+        flex: 0 0 auto;
+    }
+
+    .information {
+        width: 100%;
+        text-align: center;
+    }
+
+    .information h1 {
+        font-size: 55px;
+        margin-bottom: 20px;
+    }
+
+    .information p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 18px;
+    }
+
+    .slide-navigation {
+        bottom: 65px;
+        width: 90%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .slide-navigation label {
+        font-size: 11px;
+    }
+
+    .navigation-caption {
+        bottom: 12px;
+    }
+
+    .about-stats {
+        gap: 35px;
+    }
+}
+
+/* Reduce animation for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
